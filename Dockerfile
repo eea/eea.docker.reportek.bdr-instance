@@ -22,6 +22,12 @@ RUN uv pip install --python=/opt/zope/bin/python \
     --index-url https://pypi.org/simple \
     --find-links https://eggrepo.eea.europa.eu/simple/ \
     -r /opt/zope/requirements-bdr.txt && \
+    # the .mo files and caches of the packages just installed (read-only root
+    # filesystem); the script comes with the base image, after 6.3-15 (skipped
+    # on an older base)
+    if [ -f /opt/zope/bin/precompile-caches.py ]; then \
+        /opt/zope/bin/python /opt/zope/bin/precompile-caches.py; \
+    fi && \
     chown ${ZOPE_UID}:${ZOPE_GID} /opt/zope/etc/site.zcml
 
 USER zope-www
