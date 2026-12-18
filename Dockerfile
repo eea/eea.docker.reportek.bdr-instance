@@ -6,7 +6,7 @@ ARG TARGETPLATFORM=linux/amd64
 
 FROM --platform=$TARGETPLATFORM dhi.io/uv:0 AS uv
 
-FROM eeacms/reportek-base-dr:6.4-2
+FROM eeacms/reportek-base-dr:6.4-3
 
 USER root
 
