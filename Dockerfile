@@ -10,7 +10,6 @@ FROM eeacms/reportek-base-dr:6.4-5
 
 USER root
 
-COPY --from=uv /uv /usr/local/bin/uv
 COPY requirements.txt /opt/zope/requirements-bdr.txt
 COPY src/site.zcml /opt/zope/etc/site.zcml
 
@@ -18,7 +17,9 @@ ENV DATADICTIONARY_SCHEMAS_URL=http://dd.eionet.europa.eu/api/schemas/forObligat
     REPORTEK_DEPLOYMENT=BDR \
     zope_i18n_compile_mo_files=true
 
-RUN uv pip install --python=/opt/zope/bin/python \
+# uv is only mounted for this step, so it does not stay in the image
+RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
+    uv pip install --python=/opt/zope/bin/python \
     --index-url https://pypi.org/simple \
     --find-links https://eggrepo.eea.europa.eu/simple/ \
     -r /opt/zope/requirements-bdr.txt && \
